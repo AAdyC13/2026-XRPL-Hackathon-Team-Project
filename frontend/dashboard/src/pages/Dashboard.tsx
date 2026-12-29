@@ -5,7 +5,13 @@ import { Button } from '@/components/ui/button';
 import { ROUTES, SAMPLE_GPU_NODES } from '@/lib/constants';
 import { useAuth } from '@/contexts/AuthContext';
 import { ArrowUpRight, ArrowDownLeft, Zap, Activity, Wallet } from 'lucide-react';
-import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts';
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from '@/components/ui/chart';
 import { Link } from 'wouter';
 
 // 示例數據
@@ -28,6 +34,16 @@ const revenueData = [
   { date: '周六', revenue: 156.8 },
   { date: '周日', revenue: 143.2 },
 ];
+
+// 圖表配色走主題 token（index.css 的 :root / .dark 皆有定義），
+// 不要寫死色碼，否則淺色模式下 tooltip 與網格會維持深色。
+const usageChartConfig = {
+  usage: { label: '算力用量', color: 'var(--chart-1)' },
+} satisfies ChartConfig;
+
+const revenueChartConfig = {
+  revenue: { label: '收益 (GKC)', color: 'var(--chart-3)' },
+} satisfies ChartConfig;
 
 export default function Dashboard() {
   const { user, isDemoAccount } = useAuth();
@@ -118,27 +134,21 @@ export default function Dashboard() {
               <CardDescription>示例圖表 — 待 /api/v1/stats（Phase 2+）</CardDescription>
             </CardHeader>
             <CardContent>
-              <ResponsiveContainer width="100%" height={300}>
-                <LineChart data={chartData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#2d3748" />
-                  <XAxis dataKey="time" stroke="#a0aec0" />
-                  <YAxis stroke="#a0aec0" />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: '#1a1f2e',
-                      border: '1px solid #2d3748',
-                      borderRadius: '8px',
-                    }}
-                  />
+              <ChartContainer config={usageChartConfig} className="aspect-auto h-[300px] w-full">
+                <LineChart data={chartData} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis dataKey="time" tickLine={false} axisLine={false} tickMargin={8} />
+                  <YAxis tickLine={false} axisLine={false} tickMargin={8} width={40} />
+                  <ChartTooltip content={<ChartTooltipContent indicator="line" />} />
                   <Line
                     type="monotone"
                     dataKey="usage"
-                    stroke="#0066FF"
+                    stroke="var(--color-usage)"
                     strokeWidth={2}
                     dot={false}
                   />
                 </LineChart>
-              </ResponsiveContainer>
+              </ChartContainer>
             </CardContent>
           </Card>
 
@@ -152,21 +162,15 @@ export default function Dashboard() {
               <CardDescription>算力貢獻收益統計（示例數據）</CardDescription>
             </CardHeader>
             <CardContent>
-              <ResponsiveContainer width="100%" height={300}>
-                <BarChart data={revenueData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#2d3748" />
-                  <XAxis dataKey="date" stroke="#a0aec0" />
-                  <YAxis stroke="#a0aec0" />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: '#1a1f2e',
-                      border: '1px solid #2d3748',
-                      borderRadius: '8px',
-                    }}
-                  />
-                  <Bar dataKey="revenue" fill="#10B981" radius={[8, 8, 0, 0]} />
+              <ChartContainer config={revenueChartConfig} className="aspect-auto h-[300px] w-full">
+                <BarChart data={revenueData} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis dataKey="date" tickLine={false} axisLine={false} tickMargin={8} />
+                  <YAxis tickLine={false} axisLine={false} tickMargin={8} width={40} />
+                  <ChartTooltip content={<ChartTooltipContent indicator="dot" />} />
+                  <Bar dataKey="revenue" fill="var(--color-revenue)" radius={[8, 8, 0, 0]} />
                 </BarChart>
-              </ResponsiveContainer>
+              </ChartContainer>
             </CardContent>
           </Card>
         </div>
