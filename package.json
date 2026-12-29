@@ -11,6 +11,7 @@
     "build:homepage": "vite build -c frontend/homepage/vite.config.ts",
     "build:dashboard": "vite build -c frontend/dashboard/vite.config.ts",
     "build:frontend": "pnpm build:homepage && pnpm build:dashboard",
+    "build:demo": "pnpm build:homepage && vite build --mode demo -c frontend/dashboard/vite.config.ts",
     "admin:dev": "tsx admin/index.ts",
     "admin:start": "node dist/admin/index.js",
     "server:dev": "nest start --watch",

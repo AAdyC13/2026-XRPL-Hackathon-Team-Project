@@ -1,0 +1,2 @@
+# Dashboard SPA 的 history fallback（Cloudflare Pages / Netlify）
+/app/*  /app/index.html  200

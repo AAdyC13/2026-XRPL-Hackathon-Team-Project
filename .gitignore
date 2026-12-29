@@ -118,10 +118,14 @@ temp/
 client/public/__manus__/version.json
 .project-config.json
 
-# Homepage public assets (partner logos: local/CDN; favicon is versioned for deploy)
+# Homepage public assets (favicon + partner logos are versioned so a clean
+# clone and the static demo build are self-contained)
 frontend/homepage/public/*
 !frontend/homepage/public/.gitkeep
 !frontend/homepage/public/cacp-favicon.ico
+!frontend/homepage/public/_redirects
+!frontend/homepage/public/partner-*.png
+!frontend/homepage/public/partner-*.webp
 
 # Local git worktree (Nest era reference; do not commit)
 _worktree-nest-ref/

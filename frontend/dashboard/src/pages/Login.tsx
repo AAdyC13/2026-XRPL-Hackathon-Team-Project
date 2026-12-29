@@ -9,6 +9,7 @@ import { toast } from 'sonner';
 import { ROUTES } from '@/lib/constants';
 import { Mail, Lock } from 'lucide-react';
 import { CacpWordmark, GkcMark } from '@/components/Brand';
+import { DEMO_CREDENTIALS, IS_DEMO } from '@/lib/demo-mode';
 
 export default function Login() {
   const [email, setEmail] = useState('demo_user_1@gkc.edu.tw');
@@ -102,10 +103,22 @@ export default function Login() {
               </button>
             </p>
 
-            <div className="mt-4 p-3 rounded-lg bg-primary/10 border border-primary/20 text-xs text-center space-y-1">
-              <p className="font-semibold text-foreground">測試帳號已填入</p>
-              <p className="text-muted-foreground">直接點擊「登入」即可體驗所有功能</p>
-            </div>
+            {IS_DEMO ? (
+              <div className="mt-4 p-3 rounded-lg bg-amber-500/10 border border-amber-500/30 text-xs space-y-1.5">
+                <p className="font-semibold text-amber-600 text-center">純前端展示版</p>
+                <p className="text-muted-foreground text-center">
+                  未連接後端與 XRP Ledger，資料皆為示意值。直接點擊「登入」即可瀏覽。
+                </p>
+                <p className="text-muted-foreground text-center">
+                  管理後台：以 <span className="font-mono">{DEMO_CREDENTIALS.admin}</span> 登入
+                </p>
+              </div>
+            ) : (
+              <div className="mt-4 p-3 rounded-lg bg-primary/10 border border-primary/20 text-xs text-center space-y-1">
+                <p className="font-semibold text-foreground">測試帳號已填入</p>
+                <p className="text-muted-foreground">直接點擊「登入」即可體驗所有功能</p>
+              </div>
+            )}
           </CardContent>
         </Card>
       </div>

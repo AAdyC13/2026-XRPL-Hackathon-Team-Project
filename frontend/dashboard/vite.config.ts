@@ -11,9 +11,14 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, repoRoot, "");
   const apiOrigin = `http://localhost:${env.PORT ?? "3000"}`;
   const port = Number(env.DEV_DASHBOARD_PORT) || 5173;
+  // 純前端展示版：`--mode demo`（pnpm build:demo）或根目錄 .env 的 VITE_DEMO_MODE=1
+  const demoMode = mode === "demo" || env.VITE_DEMO_MODE === "1" || env.VITE_DEMO_MODE === "true";
 
   return {
     base: "/app/",
+    define: {
+      "import.meta.env.VITE_DEMO_MODE": JSON.stringify(demoMode ? "1" : "0"),
+    },
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
