@@ -21,6 +21,8 @@ GitHub Actions 透過 `deploy-vps.yml` 建置映像並以 `docker compose --env-
 
 ## 純前端展示版（靜態部署）
 
+> **已上線**：<https://xrpl-demo.andyproject.app>
+
 供對外展示用的 build：**不需要後端 API、PostgreSQL、Redis，也不連線 XRP Ledger**。
 
 ```bash
@@ -35,6 +37,8 @@ pnpm build:demo     # 等同 build:frontend，但 dashboard 以 --mode demo 建�
 - 展示版帳號沿用既有的「Demo 帳號」UI（側欄徽章、唯讀的帳號設定）
 - 對外請求僅剩 Google Fonts；合作院校 logo 已改為本地 `public/` 檔案
 - 一般 build（`pnpm build` / `pnpm build:frontend`）行為不變，demo 程式碼會被完整 tree-shake 掉
+
+線上那份部署在維護者自己的 VPS，以單一 nginx 容器承載，**不接 CD**（本 repo 是公開的且有外部協作者具 push 權限）。改內容後要重新部署，請聯絡維護者；`deploy-vps.yml` 的 `deploy` job 已整段註解，不再是可用路徑。
 
 ---
 
