@@ -1,8 +1,9 @@
 name: GHCR cleanup
 
+# 自動觸發已停用（保留設定供日後復原）：僅能從 Actions 頁面手動執行。
 on:
-  schedule:
-    - cron: "0 4 * * 0"   # weekly, Sunday 04:00 UTC
+  # schedule:
+  #   - cron: "0 4 * * 0"   # weekly, Sunday 04:00 UTC
   workflow_dispatch:
 
 permissions:

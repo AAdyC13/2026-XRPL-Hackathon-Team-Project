@@ -1,10 +1,12 @@
 name: CI
 
+# 自動觸發已停用（保留設定供日後復原）：僅能從 Actions 頁面手動執行。
 on:
-  pull_request:
-  push:
-    branches:
-      - backend
+  workflow_dispatch:
+  # pull_request:
+  # push:
+  #   branches:
+  #     - backend
 
 permissions:
   contents: read
